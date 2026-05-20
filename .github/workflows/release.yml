@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create ZIP
+        run: |
+          mkdir -p dist/kick-self-sub-emotes/icons
+          cp manifest.json contentScript.js interceptor.js dist/kick-self-sub-emotes/
+          cp icons/icon16.png icons/icon48.png icons/icon128.png dist/kick-self-sub-emotes/icons/
+          cd dist
+          zip -r ../kick-self-sub-emotes.zip kick-self-sub-emotes/
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kick-self-sub-emotes.zip

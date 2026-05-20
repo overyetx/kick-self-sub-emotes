@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Kick Self Sub Emotes",
+  "version": "1.0",
+  "description": "Enables uploading custom sub emotes on the Kick dashboard by patching subscription_enabled to true for your own channel.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://dashboard.kick.com/community/chat/emotes"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["interceptor.js"],
+      "matches": ["https://dashboard.kick.com/*"]
+    }
+  ]
+}
